@@ -7,13 +7,10 @@ namespace AdBannerAPI.TestData
     {
         public static void Initialize(AppDbContext context)
         {
-            // Проверяем, есть ли уже данные
             if (context.Clients.Any())
             {
-                return; // Данные уже есть
+                return; 
             }
-
-            // 1. СОЗДАЕМ КЛИЕНТОВ (5 штук)
             var clients = new List<Client>
             {
                 new Client { Name = "ООО Рога и Копыта", Email = "info@roga.ru", Phone = "+7 (999) 111-11-11" },
@@ -26,7 +23,6 @@ namespace AdBannerAPI.TestData
             context.Clients.AddRange(clients);
             context.SaveChanges();
 
-            // 2. СОЗДАЕМ КАМПАНИИ (по 2 на каждого клиента)
             var campaigns = new List<Campaign>();
             var random = new Random();
 
@@ -56,23 +52,19 @@ namespace AdBannerAPI.TestData
             context.Campaigns.AddRange(campaigns);
             context.SaveChanges();
 
-            // 3. СОЗДАЕМ БАННЕРЫ (по 5 на каждую кампанию)
             var banners = new List<Banner>();
             var bannerSizes = new[]
             {
-                (728, 90),   // Leaderboard
-                (300, 250),  // Medium Rectangle
-                (300, 600),  // Half Page
-                (970, 250),  // Billboard
-                (320, 50)    // Mobile Banner
+                (728, 90),  
+                (300, 250),  
+                (300, 600), 
+                (970, 250),
+                (320, 50)  
             };
 
-            // НУЖНО ИСПРАВИТЬ: переменная client не доступна здесь
-            // Будем использовать данные из campaigns
 
             foreach (var campaign in campaigns)
             {
-                // Найдём клиента для этой кампании
                 var campaignClient = clients.First(c => c.Id == campaign.ClientId);
 
                 for (int i = 1; i <= 5; i++)

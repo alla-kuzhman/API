@@ -26,11 +26,7 @@ namespace AdBannerAPI.Models
 
         public int Views { get; set; } = 0;
         public int Clicks { get; set; } = 0;
-
-        // Внешний ключ
         public int CampaignId { get; set; }
-
-        // Навигационное свойство
         public Campaign Campaign { get; set; } = null!;
     }
 }

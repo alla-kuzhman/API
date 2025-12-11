@@ -12,8 +12,6 @@ namespace AdBannerAPI.Data
             : base(options)
         {
         }
-
-        // Таблицы в БД
         public DbSet<Client> Clients { get; set; }
         public DbSet<Campaign> Campaigns { get; set; }
         public DbSet<Banner> Banners { get; set; }
@@ -22,7 +20,6 @@ namespace AdBannerAPI.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            // Настройка связей (опционально)
             modelBuilder.Entity<Campaign>()
                 .HasOne(c => c.Client)
                 .WithMany(cl => cl.Campaigns)

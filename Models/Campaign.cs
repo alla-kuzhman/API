@@ -18,14 +18,8 @@ namespace AdBannerAPI.Models
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
         public decimal Budget { get; set; }
-
-        // Внешний ключ
         public int ClientId { get; set; }
-
-        // Навигационное свойство
         public Client Client { get; set; } = null!;
-
-        // Связь: одна кампания имеет много баннеров
         public List<Banner> Banners { get; set; } = new();
     }
 }
