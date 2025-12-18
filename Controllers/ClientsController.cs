@@ -1,7 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using AdBannerAPI.Data;
 using AdBannerAPI.Models;
+using AdBannerAPI.Repositories;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace AdBannerAPI.Controllers
 {
@@ -9,28 +10,70 @@ namespace AdBannerAPI.Controllers
     [ApiController]
     public class ClientsController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly IClientRepository _clientRepository;
 
-        public ClientsController(AppDbContext context)
+        public ClientsController(IClientRepository clientRepository)
         {
-            _context = context;
+            _clientRepository = clientRepository;
         }
+
+        // GET: api/Clients
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Client>>> GetClients()
         {
-            return await _context.Clients.ToListAsync();
+            var clients = await _clientRepository.GetAllAsync();
+            return Ok(clients);
         }
+
+        // GET: api/Clients/5
         [HttpGet("{id}")]
         public async Task<ActionResult<Client>> GetClient(int id)
         {
-            var client = await _context.Clients.FindAsync(id);
-
+            var client = await _clientRepository.GetByIdAsync(id);
             if (client == null)
             {
                 return NotFound();
             }
+            return Ok(client);
+        }
 
-            return client;
+        // POST: api/Clients
+        [HttpPost]
+        public async Task<ActionResult<Client>> PostClient(Client client)
+        {
+            var createdClient = await _clientRepository.AddAsync(client);
+            return CreatedAtAction(nameof(GetClient), new { id = createdClient.Id }, createdClient);
+        }
+
+        // PUT: api/Clients/5
+        [HttpPut("{id}")]
+        public async Task<IActionResult> PutClient(int id, Client client)
+        {
+            if (id != client.Id)
+            {
+                return BadRequest();
+            }
+
+            var existingClient = await _clientRepository.GetByIdAsync(id);
+            if (existingClient == null)
+            {
+                return NotFound();
+            }
+
+            await _clientRepository.UpdateAsync(client);
+            return NoContent();
+        }
+
+        // DELETE: api/Clients/5
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteClient(int id)
+        {
+            var deleted = await _clientRepository.DeleteAsync(id);
+            if (!deleted)
+            {
+                return NotFound();
+            }
+            return NoContent();
         }
     }
 }

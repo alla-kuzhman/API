@@ -1,6 +1,8 @@
-using Microsoft.EntityFrameworkCore;
 using AdBannerAPI.Data;
+using AdBannerAPI.Repositories;
 using AdBannerAPI.TestData;
+using AdBannerSystem.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 /// <summary>
 /// Кужман Алла. Система управления рекламными баннерами
@@ -42,5 +44,8 @@ using (var scope = app.Services.CreateScope())
         logger.LogError(ex, "Ошибка при заполнении базы данных");
     }
 }
+builder.Services.AddScoped<IClientRepository, ClientRepository>();
+builder.Services.AddScoped<ICampaignRepository, CampaignRepository>();
+builder.Services.AddScoped<IBannerRepository, BannerRepository>();
 
 app.Run();
